@@ -1,0 +1,18 @@
+name: Static validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Source and release integrity (no BAT execution)
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\TESTS\Validate-Source.ps1
+      - name: Static menu and flow contracts (no BAT execution)
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\TESTS\Test-AITTools-Fluxos-RC3.ps1 -ProjectRoot "$PWD"
